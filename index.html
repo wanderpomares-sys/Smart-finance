@@ -11,16 +11,16 @@
 <meta property="og:locale" content="pt_BR">
 <meta property="og:url" content="https://smartfinancefamily.com.br/">
 <meta property="og:title" content="Smart Finance Family — Facilidade no controle de suas finanças">
-<meta property="og:description" content="Importa o extrato, organiza tudo e mostra CDI, Selic e IPCA. Seus dados ficam criptografados só no seu aparelho. 7 dias grátis, sem precisar cadastrar cartão.">
-<meta property="og:image" content="https://smartfinancefamily.com.br/og-familia.jpg">
+<meta property="og:description" content="Importa o extrato, organiza tudo e mostra CDI, Selic e IPCA. Seus dados ficam criptografados só no seu aparelho. Grátis.">
+<meta property="og:image" content="https://smartfinancefamily.com.br/og-familia.jpg?v=2">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Smart Finance Family — família sorrindo com o celular em uma cidade futurista, 7 dias grátis">
+<meta property="og:image:alt" content="Smart Finance Family — família sorrindo com o celular em uma cidade futurista">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Smart Finance Family — Facilidade no controle de suas finanças">
-<meta name="twitter:description" content="Importa o extrato, organiza tudo e mostra CDI, Selic e IPCA. 7 dias grátis, sem cartão.">
-<meta name="twitter:image" content="https://smartfinancefamily.com.br/og-familia.jpg">
+<meta name="twitter:description" content="Importa o extrato, organiza tudo e mostra CDI, Selic e IPCA. Grátis.">
+<meta name="twitter:image" content="https://smartfinancefamily.com.br/og-familia.jpg?v=2">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Smart Finance">
@@ -237,6 +237,10 @@ nav button { flex:1; background:none; color:var(--neutral); font-size:.72rem; pa
 nav button.active { color:var(--ink); }
 nav .ico { font-size:1.25rem; line-height:1; }
 input[type=checkbox] { width:18px; height:18px; margin-top:2px; accent-color:var(--ink); }
+.sf-ad{max-width:760px;margin:8px auto 90px;padding:10px 12px 8px;border-radius:14px;background:rgba(127,127,127,.08);text-align:center}
+.sf-ad[hidden]{display:none}
+.sf-ad-lbl{font-size:.7rem;opacity:.6;text-align:left;margin-bottom:4px}
+.sf-ad-rm{display:inline-block;margin-top:6px;font-size:.8rem;opacity:.85}
 </style>
 
 </head>
@@ -936,7 +940,7 @@ const SEED_MARKET_OPTIONS = [
 ];
 
 let storageOk = true;
-const APP_VERSION = '2026.09.15-beta100';  // muda a cada correção publicada
+const APP_VERSION = '2026.12.13-anuncios';  // muda a cada correção publicada
 function loadState() {
   try {
     const raw = localStorage.getItem(STORE_KEY);
@@ -2795,7 +2799,8 @@ function applyOnboardingImport() {
 function viewTermsContent() {
   return `<h3>Privacidade</h3>
     <p class="sub">Seus dados financeiros (saldos, extratos, investimentos) ficam <b>só neste aparelho</b>, criptografados. Não existe servidor do app: esses dados nunca são enviados, e ninguém — nem quem desenvolveu o app — tem acesso ou pode recuperar o que você cadastrar. Se você perder o aparelho ou os dados locais sem um backup próprio, eles não podem ser recuperados por ninguém.</p>
-    <p class="sub"><b>Medição de uso (Google Analytics):</b> o app usa o Google Analytics para medir, de forma anônima, quantas pessoas abrem o app, de que tipo de aparelho e navegador, e por qual link ou site elas chegaram (por exemplo, uma rede social). O Google recebe um identificador anônimo gerado no aparelho, com o endereço de internet (IP) anonimizado; não ativamos sinais de publicidade nem anúncios personalizados. Nenhum valor, saldo, extrato, nome ou e-mail é enviado.</p>
+    <p class="sub"><b>Medição de uso (Google Analytics):</b> o app usa o Google Analytics para medir, de forma anônima, quantas pessoas abrem o app, de que tipo de aparelho e navegador, e por qual link ou site elas chegaram (por exemplo, uma rede social). O Google recebe um identificador anônimo gerado no aparelho, com o endereço de internet (IP) anonimizado; não ativamos sinais de publicidade do Analytics. Nenhum valor, saldo, extrato, nome ou e-mail é enviado.</p>
+    <p class="sub"><b>Anúncios (Google AdSense):</b> a versão grátis mostra um anúncio do Google numa área discreta da tela Início. Para exibir e medir os anúncios, o Google pode usar cookies e um identificador do aparelho. Por padrão os anúncios <b>não são personalizados</b>; você pode permitir anúncios personalizados, ou voltar atrás quando quiser, em <b>Segurança → Anúncios</b>, conforme a LGPD. Seus dados financeiros nunca são enviados para os anúncios. Quem tem um plano pago usa o app sem anúncios.</p>
 
     <h3>Termos de uso</h3>
     <p class="sub">O app é fornecido "como está", sem garantia de resultado. Fazer backup dos seus dados (arquivo de exportação) é responsabilidade sua. Decisões financeiras tomadas com base no app são de sua responsabilidade.</p>
@@ -3127,6 +3132,8 @@ function viewSeguranca() {
     <div id="terms-review" class="hidden">${viewTermsContent()}</div>
   </div>
 
+  ${viewAnunciosCard()}
+
   <div class="card">
     <h3>Licença</h3>
     ${S.license ? `
@@ -3150,7 +3157,61 @@ function copiarCodigoAparelho() {
   if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(c).then(ok, () => prompt('Copie o código:', c));
   else prompt('Copie o código:', c);
 }
-const SF_PLANO_LABEL = { ANUAL: 'Anual', VITALICIO: 'Família Vitalício', CORTESIA: 'Cortesia (gratuito)' };
+const SF_PLANO_LABEL = { ANUAL: 'Anual (sem anúncios)', VITALICIO: 'Vitalício (sem anúncios)', CORTESIA: 'Cortesia (sem anúncios)' };
+
+/* ═══ Anúncios: o app é grátis com anúncios; qualquer licença ativa (Anual, Vitalício ou Cortesia) tira os anúncios ═══
+   Para ligar: preencha o ID do editor (ca-pub-...) e o ID do bloco de anúncio que o AdSense der depois de aprovar o site.
+   Enquanto estiver vazio, nenhum anúncio aparece. */
+const SF_ADSENSE = { client: '', slot: '' };
+function sfSemAnuncios() { return !!(S && S.license && !isLicenseExpired()); }
+/* Aberto pelo app da Google Play (TWA)? Lá a compra para tirar anúncios tem que ser pelo Google Play, não por link externo. */
+function sfNaPlayStore() {
+  try {
+    if (document.referrer && document.referrer.indexOf('android-app://') === 0) sessionStorage.setItem('sf_twa', '1');
+    return sessionStorage.getItem('sf_twa') === '1';
+  } catch (e) { return false; }
+}
+function sfAnunciosPersonalizados() { try { return localStorage.getItem('sf_ads_pers') === '1'; } catch (e) { return false; } }
+function sfSetAnunciosPersonalizados(sim) {
+  try { localStorage.setItem('sf_ads_pers', sim ? '1' : '0'); } catch (e) {}
+  render();
+}
+let sfAdCarregado = false;
+/* Um único espaço fixo, fora da tela redesenhada, só na aba Início: o anúncio é pedido uma vez e não é recarregado a cada toque. */
+function sfAtualizarAnuncio(mostrar) {
+  let box = document.getElementById('sf-ad');
+  const pode = mostrar && !!SF_ADSENSE.client && !!SF_ADSENSE.slot && !sfSemAnuncios();
+  if (!box) {
+    if (!pode) return;
+    box = document.createElement('div');
+    box.id = 'sf-ad'; box.className = 'sf-ad';
+    box.innerHTML = `<div class="sf-ad-lbl">Publicidade</div>
+      <ins class="adsbygoogle" style="display:block" data-ad-client="${SF_ADSENSE.client}" data-ad-slot="${SF_ADSENSE.slot}" data-ad-format="horizontal" data-full-width-responsive="true"></ins>
+      <a href="#" class="sf-ad-rm" onclick="verPlanos(event)">Remover anúncios</a>`;
+    const view = document.getElementById('view');
+    view.parentNode.insertBefore(box, view.nextSibling);
+  }
+  box.hidden = !pode;
+  if (pode && !sfAdCarregado) {
+    sfAdCarregado = true;
+    window.adsbygoogle = window.adsbygoogle || [];
+    window.adsbygoogle.requestNonPersonalizedAds = sfAnunciosPersonalizados() ? 0 : 1;
+    const sc = document.createElement('script');
+    sc.async = true; sc.crossOrigin = 'anonymous';
+    sc.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + encodeURIComponent(SF_ADSENSE.client);
+    document.head.appendChild(sc);
+    try { window.adsbygoogle.push({}); } catch (e) {}
+  }
+}
+function viewAnunciosCard() {
+  if (sfSemAnuncios()) return `<div class="card"><h3>Anúncios</h3><div class="hint">✅ Você usa o app <b>sem anúncios</b> (plano ${esc(SF_PLANO_LABEL[S.license.plano] || S.license.plano)}).</div></div>`;
+  const pers = sfAnunciosPersonalizados();
+  return `<div class="card"><h3>Anúncios</h3>
+    <div class="hint">O app é grátis e mostra um anúncio discreto só na tela Início. Seus dados financeiros nunca são usados nos anúncios.</div>
+    <label class="check" style="margin-top:10px"><input type="checkbox" ${pers ? 'checked' : ''} onchange="sfSetAnunciosPersonalizados(this.checked)"> Permitir anúncios personalizados (usa cookies e identificador do aparelho, conforme a LGPD). Desmarcado, os anúncios não são personalizados.</label>
+    <button class="primary sm" style="margin-top:10px" onclick="verPlanos(event)">Remover anúncios</button>
+  </div>`;
+}
 
 /* ── controle de vencimento: só o plano ANUAL expira, 12 meses após a data da licença ── */
 const SF_ANUAL_DIAS = 365;
@@ -3350,15 +3411,15 @@ async function sfPostFn(acao, corpo) {
 }
 function sfAvisoLiberado(lic) {
   const plano = SF_PLANO_LABEL[lic.plano] || lic.plano;
-  let extra = 'Sem vencimento. Obrigado por apoiar o app!';
-  if (lic.plano === 'ANUAL') extra = 'Válido até ' + fmtDate(new Date(new Date(lic.data).getTime() + SF_ANUAL_DIAS * 86400000).toISOString()) + '.';
+  let extra = 'Sem anúncios, sem vencimento. Obrigado por apoiar o app!';
+  if (lic.plano === 'ANUAL') extra = 'Sem anúncios até ' + fmtDate(new Date(new Date(lic.data).getTime() + SF_ANUAL_DIAS * 86400000).toISOString()) + '.';
   if (lic.plano === 'CORTESIA') extra = 'Acesso cortesia, sem custo.';
   ['planos-overlay', 'liberar-overlay', 'liberado-overlay'].forEach((id) => { const e = document.getElementById(id); if (e) e.remove(); });
   const d = document.createElement('div');
   d.id = 'liberado-overlay';
   d.style.cssText = 'position:fixed;inset:0;z-index:100001;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px';
   d.innerHTML = `<div class="card lockcard" style="max-width:400px;width:100%;text-align:center">
-    <h2>Acesso liberado!</h2>
+    <h2>Anúncios removidos!</h2>
     <p class="sub"><b>Plano ${esc(plano)}</b></p>
     <p class="sub">${esc(extra)}</p>
     <button class="landing-cta" style="width:100%;margin-top:10px" onclick="document.getElementById('liberado-overlay').remove()">Continuar</button>
@@ -3438,16 +3499,19 @@ function verPlanos(ev) {
   const d = document.createElement('div');
   d.id = 'planos-overlay';
   d.style.cssText = 'position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px';
-  d.innerHTML = `<div class="card lockcard" style="max-width:440px;width:100%;max-height:90vh;overflow:auto;position:relative">
-    <button onclick="document.getElementById('planos-overlay').remove()" aria-label="Fechar" style="position:absolute;top:8px;right:12px;background:none;border:none;font-size:1.6rem;cursor:pointer">×</button>
-    <h2>Escolha seu plano</h2>
-    <p class="sub">Seus dados continuam salvos e criptografados no seu celular. Sem cobrança automática.</p>
-    <div class="btns" style="display:flex;flex-direction:column;gap:10px">
-      <a class="landing-cta" href="${sfPayUrl('hxCZvnR')}" target="_blank" rel="noopener" onclick="sfAguardarPagamento();trackCheckout('ANUAL')">Plano Anual — R$ 9,90/ano</a>
-      <a class="landing-cta" href="${sfPayUrl('Yd9l2b4')}" target="_blank" rel="noopener" onclick="sfAguardarPagamento();trackCheckout('VITALICIO')">Família Vitalício — R$ 19,90 único</a>
+  const corpo = sfNaPlayStore()
+    ? `<p class="sub">Nesta versão da Google Play, a compra para remover os anúncios ainda não está disponível. Ela vai chegar numa próxima atualização, pelo próprio Google Play. Enquanto isso, o app continua grátis e completo.</p>`
+    : `<div class="btns" style="display:flex;flex-direction:column;gap:10px">
+      <a class="landing-cta" href="${sfPayUrl('hxCZvnR')}" target="_blank" rel="noopener" onclick="sfAguardarPagamento();trackCheckout('ANUAL')">Sem anúncios por 1 ano — R$ 9,90</a>
+      <a class="landing-cta" href="${sfPayUrl('Yd9l2b4')}" target="_blank" rel="noopener" onclick="sfAguardarPagamento();trackCheckout('VITALICIO')">Sem anúncios para sempre — R$ 19,90 único</a>
     </div>
     <div class="hint" style="margin-top:16px">Depois de pagar, envie o comprovante junto com o <b>código deste aparelho</b> pra receber sua licença:
-      <div style="font-size:1.3rem;font-weight:700;letter-spacing:1px;margin-top:6px">${esc(codigo)}</div>${linkEnviarComprovante(codigo)}</div>
+      <div style="font-size:1.3rem;font-weight:700;letter-spacing:1px;margin-top:6px">${esc(codigo)}</div>${linkEnviarComprovante(codigo)}</div>`;
+  d.innerHTML = `<div class="card lockcard" style="max-width:440px;width:100%;max-height:90vh;overflow:auto;position:relative">
+    <button onclick="document.getElementById('planos-overlay').remove()" aria-label="Fechar" style="position:absolute;top:8px;right:12px;background:none;border:none;font-size:1.6rem;cursor:pointer">×</button>
+    <h2>Remover anúncios</h2>
+    <p class="sub">${sfNaPlayStore() ? 'O app é grátis e completo.' : 'O app é grátis e completo. Se preferir usar sem anúncios, escolha uma opção. Seus dados continuam salvos e criptografados no seu celular. Sem cobrança automática.'}</p>
+    ${corpo}
   </div>`;
   d.addEventListener('click', (e) => { if (e.target === d) d.remove(); });
   document.body.appendChild(d);
@@ -3460,6 +3524,7 @@ function viewMigracaoBanner() {
   </div>`;
 }
 function viewAvaliacaoBanner() {
+  return ''; // não existe mais período de avaliação: o app é grátis com anúncios
   const dias = diasRestantesAvaliacao();
   if (dias === null) return '';
   const texto = dias <= 0 ? 'Último dia do período de avaliação'
@@ -5412,11 +5477,11 @@ function syncEyeIcon() {
 function render() {
   // enquanto o código de recuperação ainda não foi confirmado, essa tela tem prioridade
   // sobre o app normal — mesmo já com o cofre criado e desbloqueado.
+  sfAtualizarAnuncio(false);
   if (setupStep > 0) { trackScreen('codigo_recuperacao'); document.body.classList.add('locked'); $('#view').innerHTML = viewSetup(); return; }
   // nada sensível aparece antes da autenticação
   if (!S || !SFSec.isUnlocked()) { bootScreen(); return; }
-  if (isLicenseExpired()) { trackScreen('paywall_anual'); document.body.classList.add('locked'); $('#view').innerHTML = viewLicenseExpired(); return; }
-  if (isTrialExpiredNoLicense()) { trackScreen('paywall_avaliacao'); document.body.classList.add('locked'); $('#view').innerHTML = viewTrialExpired(); return; }
+  // sem travas: quem não tem licença (ou tem o plano Anual vencido) usa o app com anúncios
   document.body.classList.remove('locked');
   trackScreen('tab:' + tab);
   const views = { inicio: viewInicio, importar: viewImportar, extrato: viewExtrato, contas: viewContas,
@@ -5433,6 +5498,7 @@ function render() {
   document.querySelectorAll('nav button').forEach((b) => b.classList.toggle('active', b.dataset.tab === tab));
   syncEyeIcon();
   tutorialAplicarDestaque();
+  sfAtualizarAnuncio(tab === 'inicio');
 }
 
 /** Faz uma gravação de verdade e confirma, na hora, se funcionou. */
